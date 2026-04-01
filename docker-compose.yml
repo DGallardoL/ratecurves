@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  # Run the full test suite
+  test:
+    build: .
+    command: pytest tests/ -v --tb=short --cov=ratecurves --cov-report=term-missing
+
+  # Run the demo example script
+  demo:
+    build: .
+    command: python examples/quick_start.py
+
+  # Run the bond analysis example
+  bond-analysis:
+    build: .
+    command: python examples/bond_analysis.py
+
+  # Run the model fitting example
+  model-fitting:
+    build: .
+    command: python examples/model_fitting.py
+
+  # Interactive Python shell with ratecurves
+  shell:
+    build: .
+    command: python -i -c "from ratecurves import *; print('ratecurves loaded — try YieldCurve, Bond, etc.')"
+    stdin_open: true
+    tty: true
