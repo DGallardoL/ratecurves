@@ -21,7 +21,7 @@ Fetch live Treasury data:
 >>> curve, rates = get_latest_curve()
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .curve import YieldCurve, bootstrap_from_par_rates, bootstrap_from_instruments
 from .bond import Bond, BondPortfolio
